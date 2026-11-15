@@ -28,11 +28,17 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
 
   // 페이지: 인터넷이 되면 새 화면, 안 되면 보관본
+  // 처음 화면(/, /index.html)만 처음 화면 보관본으로 저장한다. 다른 페이지는 그 주소 그대로 보관한다.
   if (req.mode === "navigate") {
+    const path = new URL(req.url).pathname;
+    const isHome = path.endsWith("/") || path.endsWith("/index.html");
     e.respondWith(
       fetch(req)
-        .then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put("./index.html", copy)); return res; })
-        .catch(() => caches.match("./index.html"))
+        .then(res => {
+          if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(isHome ? "./index.html" : req, copy)); }
+          return res;
+        })
+        .catch(() => caches.match(isHome ? "./index.html" : req).then(hit => hit || caches.match("./index.html")))
     );
     return;
   }

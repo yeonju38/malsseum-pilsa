@@ -658,7 +658,7 @@ const ENGINES = {
       const t = ctx.currentTime;
       tone(bus, 520, t, 0.16, 0.002, 0.16); tone(bus, 1180, t, 0.045, 0.001, 0.06);
       burst(bus, t, 0.02, "bandpass", 1600, 1.2, 0.06, 0.001);
-      timers.push(setTimeout(knock, rnd(2.8, 3.3) * 1000));
+      timers.push(setTimeout(knock, rnd(1.7, 1.9) * 1000));
     };
     timers.push(setTimeout(chime, 1500));
     timers.push(setTimeout(knock, 600));

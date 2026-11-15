@@ -5,6 +5,7 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.join(__dirname, "site");
+const PORT = Number(process.env.PORT) || 4173;
 // 배포할 때와 똑같은 보안 헤더를 쓰도록 vercel.json의 headers를 읽어 온다.
 const RULES = JSON.parse(fs.readFileSync(path.join(__dirname, "vercel.json"), "utf8")).headers || [];
 function headersFor(p) {
@@ -34,4 +35,4 @@ http.createServer((req, res) => {
     });
     res.end(data);
   });
-}).listen(4173, () => console.log("http://localhost:4173"));
+}).listen(PORT, () => console.log(`http://localhost:${PORT}`));

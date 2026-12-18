@@ -30,7 +30,7 @@ node server.js
 
 ## 배포
 
-이 저장소는 비공개이고, Vercel이 연결되어 있다.
+이 저장소는 공개이고, Vercel이 연결되어 있다.
 `main` 브랜치에 push하면 Vercel이 `node build.js`를 실행하고 `site/`를 배포한다.
 다른 브랜치에 push하면 미리보기 주소가 따로 만들어진다.
 
